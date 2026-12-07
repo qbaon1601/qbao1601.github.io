@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Cá Nhân - Nguyễn Ngô Quốc Bảo</title>
+    <!-- Nhúng thư viện icon Font Awesome để hiển thị các ký hiệu điện thoại, email, địa chỉ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding: 30px 10px;
+        }
+
+        /* Khung trang A4 tiêu chuẩn */
+        .cv-container {
+            width: 800px;
+            min-height: 1100px;
+            background-color: #ffffff;
+            display: flex;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Cột bên trái chiếm 40% */
+        .left-column {
+            width: 40%;
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 35px 25px;
+        }
+
+        .avatar-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-box img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            background-color: #bdc3c7;
+        }
+
+        .left-section {
+            margin-bottom: 30px;
+        }
+
+        .left-section h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+        }
+
+        .left-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ecf0f1;
+            text-align: justify;
+        }
+
+        /* Danh sách thông tin liên hệ có icon */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: #ecf0f1;
+        }
+
+        .contact-list li i {
+            width: 25px;
+            color: #3498db;
+            font-size: 16px;
+        }
+
+        /* Thanh kỹ năng */
+        .skill-item {
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #34495e;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: #3498db;
+        }
+
+        /* Sở thích */
+        .hobbies-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hobbies-list li {
+            background-color: #34495e;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        /* Người tham chiếu */
+        .reference-item {
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #ecf0f1;
+        }
+
+        .reference-item strong {
+            display: block;
+            color: #3498db;
+            font-size: 14px;
+        }
+
+        /* Cột bên phải chiếm 60% */
+        .right-column {
+            width: 60%;
+            padding: 40px 35px;
+            color: #333333;
+        }
+
+        .header-info {
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-info h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .header-info h2 {
+            font-size: 18px;
+            color: #3498db;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .right-section {
+            margin-bottom: 30px;
+        }
+
+        .right-section h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+        }
+
+        .timeline-item {
+            margin-bottom: 22px;
+        }
+
+        .timeline-item h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .timeline-item p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555555;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- CỘT TRÁI (40%) -->
+        <div class="left-column">
+            <!-- Ảnh đại diện -->
+            <div class="avatar-box">
+                <img src="https://ui-avatars.com/api/?name=Quoc+Bao&size=150&background=3498db&color=fff" alt="Ảnh đại diện Nguyễn Ngô Quốc Bảo">
+            </div>
+            <!-- Giới thiệu sơ bản thân -->
+            <div class="left-section">
+                <h3>Giới thiệu bản thân</h3>
+                <p>Cử nhân Công nghệ Thông tin tốt nghiệp loại Giỏi tại Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE) với hơn 3 năm kinh nghiệm thực chiến trong lĩnh vực phát triển giao diện Web (Front-end). Thành thạo HTML5, CSS3, JavaScript và tối ưu trải nghiệm người dùng, luôn sẵn sàng đóng góp giải pháp công nghệ sáng tạo cho doanh nghiệp.</p>
+            </div>
+            <!-- Thông tin cá nhân (kèm thẻ icon) -->
+            <div class="left-section">
+                <h3>Thông tin cá nhân</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-mars"></i> Nam</li>
+                    <li><i class="fa-solid fa-calendar"></i> 16/02/2008</li>
+                    <li><i class="fa-solid fa-phone"></i> 0943088534</li>
+                    <li><i class="fa-solid fa-envelope"></i> nguyenngoquocbao8a4pba@email.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Quận 1, TP. Hồ Chí Minh</li>
+                </ul>
+            </div>
+            <!-- Kỹ năng -->
+            <div class="left-section">
+                <h3>Kỹ năng</h3>
+                <div class="skill-item">
+                    <span class="skill-name">HTML / HTML5</span>
+                    <div class="skill-bar"><div class="skill-level" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">CSS / CSS3 & Responsive</span>
+                    <div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">JavaScript (ES6+)</span>
+                    <div class="skill-bar"><div class="skill-level" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Figma / UI-UX Design</span>
+                    <div class="skill-bar"><div class="skill-level" style="width: 80%;"></div></div>
+                </div>
+            </div>
+            <!-- Sở thích -->
+            <div class="left-section">
+                <h3>Sở thích</h3>
+                <ul class="hobbies-list">
+                    <li><i class="fa-solid fa-book"></i> Đọc sách</li>
+                    <li><i class="fa-solid fa-code"></i> Lập trình</li>
+                    <li><i class="fa-solid fa-plane"></i> Du lịch</li>
+                    <li><i class="fa-solid fa-camera"></i> Nhiếp ảnh</li>
+                </ul>
+            </div>
+            <!-- Người tham chiếu -->
+            <div class="left-section">
+                <h3>Người tham chiếu</h3>
+                <div class="reference-item">
+                    <strong>ThS. Trần Minh Hoàng</strong>
+                    Giảng viên Khoa Công nghệ Thông tin - Trường ĐH Sư phạm TP.HCM (HCMUE)<br>
+                    Email: hoangtm@hcmue.edu.vn<br>
+                    SĐT: 0908 412 679
+                </div>
+                <div class="reference-item">
+                    <strong>Chị Lê Thanh Thảo</strong>
+                    Trưởng nhóm Phát triển Web (Tech Lead) - Công ty Công nghệ TMA Solutions<br>
+                    Email: ltthao.dev@tmasolutions.vn<br>
+                    SĐT: 0913 785 204
+                </div>
+            </div>
+        </div>
+        <!-- CỘT PHẢI (60%) -->
+        <div class="right-column">
+            <!-- Họ tên & Vị trí làm việc -->
+            <div class="header-info">
+                <h1>Nguyễn Ngô Quốc Bảo</h1>
+                <h2>Lập trình viên Front-end / Web Developer</h2>
+            </div>
+            <!-- Học vấn / Chứng chỉ -->
+            <div class="right-section">
+                <h3>Học vấn & Chứng chỉ</h3>
+                <div class="timeline-item">
+                    <h4>Cử nhân Công nghệ Thông tin - Trường ĐH Sư phạm TP. Hồ Chí Minh (HCMUE)</h4>
+                    <span class="timeline-date">2026 - 2030 | Tốt nghiệp loại Giỏi (GPA: 3.6/4.0)</span>
+                    <p>Nắm vững kiến thức nền tảng về Thiết kế Web, Cấu trúc dữ liệu & Giải thuật, Cơ sở dữ liệu và Kỹ thuật phần mềm. Từng đạt giải Khuyến khích cuộc thi Thiết kế Giao diện Web cấp Khoa.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Chứng chỉ Responsive Web Design & JavaScript Algorithms</h4>
+                    <span class="timeline-date">2029 | freeCodeCamp</span>
+                    <p>Hoàn thành các dự án thực hành xây dựng trang web tương thích đa thiết bị (Mobile, Tablet, Desktop) và tối ưu hóa tốc độ tải trang.</p>
+                </div>
+            </div>
+            <!-- Kinh nghiệm làm việc -->
+            <div class="right-section">
+                <h3>Kinh nghiệm làm việc</h3>
+                <div class="timeline-item">
+                    <h4>Lập trình viên Front-end - Công ty Phần mềm FPT Software</h4>
+                    <span class="timeline-date">06/2031 - Hiện tại</span>
+                    <p>Phụ trách xây dựng và bảo trì giao diện cho các hệ thống quản lý thương mại điện tử. Phối hợp chặt chẽ với đội ngũ UI/UX để chuyển đổi bản thiết kế Figma sang mã HTML5/CSS3/JavaScript chuẩn SEO, giúp cải thiện 30% tốc độ phản hồi trên thiết bị di động.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Lập trình viên Web (Junior) - Công ty Công nghệ TMA Solutions</h4>
+                    <span class="timeline-date">07/2030 - 05/2031</span>
+                    <p>Tham gia phát triển hơn 15 website giới thiệu doanh nghiệp và trang Landing Page quảng bá sản phẩm. Tối ưu hóa mã nguồn giao diện, kiểm thử tương thích đa trình duyệt và hỗ trợ tích hợp API từ đội Back-end.</p>
+                </div>
+            </div>
+        </div>

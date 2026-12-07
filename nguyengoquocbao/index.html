@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ · Nguyễn Ngô Quốc Bảo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --navy-dark: #09263a;
+            --teal-mid: #146c78;
+            --teal-light: #2ec4b6;
+            --bg-light: #f3f6f9;
+            --card-bg: #ffffff;
+            --text-main: #102534;
+            --text-muted: #526777;
+            --accent-cv: #0b3c5d;
+            --accent-fish: #0f9d8a;
+            --accent-gold: #ffbe0b;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-light);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero {
+            background: linear-gradient(125deg, var(--navy-dark) 0%, var(--teal-mid) 58%, var(--teal-light) 100%);
+            color: #ffffff;
+            padding: 46px 20px 76px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -110px;
+            right: -80px;
+            pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #e6fffa;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 15px;
+            color: #dff7f8;
+            line-height: 1.6;
+        }
+        .main-container {
+            max-width: 980px;
+            width: 100%;
+            margin: -42px auto 0;
+            padding: 0 20px 36px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 26px 24px 24px;
+            box-shadow: 0 14px 34px rgba(16, 37, 52, 0.08);
+            border-top: 5px solid var(--accent-cv);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .project-card.fish-card {
+            border-top-color: var(--accent-fish);
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 42px rgba(16, 37, 52, 0.14);
+        }
+        .card-index {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(16, 37, 52, 0.06);
+            user-select: none;
+            pointer-events: none;
+        }
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+            background: #e7f1f8;
+            color: var(--accent-cv);
+        }
+        .fish-card .card-icon {
+            background: #e3f7f4;
+            color: var(--accent-fish);
+        }
+        .card-title {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #eef3f7;
+            color: #2b4356;
+        }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-cv);
+            transition: gap 0.2s ease, color 0.2s ease;
+        }
+        .fish-card .card-link {
+            color: var(--accent-fish);
+        }
+        .card-link:hover {
+            gap: 11px;
+        }
+        .meta-pills {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .meta-pill {
+            background: #ffffff;
+            color: #2c4152;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(16, 37, 52, 0.06);
+        }
+        footer {
+            background: var(--navy-dark);
+            color: #c8dde8;
+            text-align: center;
+            font-size: 12.5px;
+            padding: 16px 20px;
+        }
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 720px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Nguyễn Ngô Quốc Bảo · 52.01.104.012</div>
+            <h1>Các trang của tôi</h1>
+            <p>Chọn từng thẻ bên dưới để mở riêng trang CV cá nhân hoặc trang mô phỏng hồ cá.</p>
+        </div>
+    </header>
+    <main class="main-container">
+        <section class="cards-grid" aria-label="Danh sách trang">
+            <!-- Card 01: CV cá nhân -->
+            <article class="project-card">
+                <span class="card-index" aria-hidden="true">01</span>
+                <div>
+                    <div class="card-icon" aria-hidden="true">👤</div>
+                    <h2 class="card-title">CV cá nhân</h2>
+                    <p class="card-desc">
+                        Giới thiệu thông tin cá nhân, quá trình học tập, kỹ năng và các dự án nổi bật.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Hồ sơ</span>
+                    </div>
+                </div>
+                <!-- Nếu đặt index.html cùng cấp với CV ca nhan.html thì giữ nguyên; nếu index.html ở thư mục gốc repo thì đổi thành: Nguyễn Ngô Quốc Bảo - 52.01.104.012/CV ca nhan.html -->
+                <a class="card-link" href="CV ca nhan.html">
+                    <span>Xem trang</span>
+                    <span>→</span>
+                </a>
+            </article>
+            <!-- Card 02: Hồ cá -->
+            <article class="project-card fish-card">
+                <span class="card-index" aria-hidden="true">02</span>
+                <div>
+                    <div class="card-icon" aria-hidden="true">🐟</div>
+                    <h2 class="card-title">Hồ cá</h2>
+                    <p class="card-desc">
+                        Mô phỏng hồ cá với chuyển động bơi lội, bong bóng và khung cảnh dưới nước.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Animation</span>
+                    </div>
+                </div>
+                <!-- Nếu đặt index.html ở thư mục gốc repo thì đổi thành: Nguyễn Ngô Quốc Bảo - 52.01.104.012/BÀI HỒ CÁ.html -->
+                <a class="card-link" href="BÀI HỒ CÁ.html">
+                    <span>Xem trang</span>
+                    <span>→</span>
+                </a>
+            </article>
+        </section>
+        <div class="meta-pills">
+            <span class="meta-pill">HCMUE · Công nghệ Thông tin</span>
+            <span class="meta-pill">Môn Thiết kế website</span>
+            <span class="meta-pill">Năm học 2026</span>
+        </div>
+    </main>
+    <footer>
+        © 2026 Nguyễn Ngô Quốc Bảo · <a href="https://github.com/nguyenngoquocbao8a4pba-cmyk/nguyenngoquocbao8a4pba-cmyk.github.io">GitHub Pages</a>
+    </footer>
+</body>
+</html>
